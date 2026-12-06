@@ -177,7 +177,7 @@ async def on_member_join(member):
                 "> Mit der Verifizierung stimmst du unserem Regelwerk zu.\n"
                 "> Du kannst dieses jederzeit unter <#1564891463081402448> einsehen.\n\n"
                 "- **Verifizierung:**\n"
-                "> Bevor du richtig loslegen kannst, musst du dich noch freischalten,\n"
+                "> Bevor du richtig loslegen kannst, musst du dich noch freischalten\n"
                 "> um Zugriff auf alle Kanäle zu erhalten."
             ),
             accessory=discord.ui.Thumbnail(
@@ -297,10 +297,10 @@ class VerifyView(discord.ui.LayoutView):
                 discord.ui.TextDisplay(
                     "# Server Verification\n"
                     "Willkommen auf unserem Discord Server\n\n"
-                    "Um Zugriff auf alle Kanäle zu erhalten, "
+                    "Um Zugriff auf alle Kanäle zu erhalten "
                     "musst du dich erst verifizieren.\n\n"
                     "**Verifizierung**\n"
-                    "Klicke auf den Button, um deine Verifizierung abzuschließen.\n\n"
+                    "Klicke auf den Button um deine Verifizierung abzuschließen.\n\n"
                     f"**Verifizierungen:** {get_verify_count()}"
                 ),
                 discord.ui.Separator(),
