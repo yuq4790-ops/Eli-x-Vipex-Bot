@@ -294,21 +294,20 @@ class VerifyView(discord.ui.LayoutView):
 
         self.add_item(
             discord.ui.Container(
-                discord.ui.TextDisplay(
-                    "# Server Verifizierung\n"
-                    "> Willkommen auf unserem Discord Server\n\n"
-                    "> Um Zugriff auf alle Kanäle zu erhalten "
-                    "> musst du dich erst verifizieren.\n\n"
-                    "**Verifizierung**\n"
-                    "> Klicke auf den Button um deine Verifizierung abzuschließen.\n\n"
-                    f"**Verifizierungen:** {get_verify_count()}"
-                
-                
+                discord.ui.Section(
+                    discord.ui.TextDisplay(
+                        "# Server Verifizierung\n"
+                        "> Willkommen auf unserem Discord Server\n\n"
+                        "> Um Zugriff auf alle Kanäle zu erhalten "
+                        "> musst du dich erst verifizieren.\n\n"
+                        "**Verifizierung**\n"
+                        "> Klicke auf den Button um deine Verifizierung abzuschließen.\n\n"
+                        f"**Verifizierungen:** {get_verify_count()}"
+                    ),
+                    accessory=discord.ui.Thumbnail(
+                        media="https://cdn.discordapp.com/attachments/1436787199206096959/1566121294100045864/8c92b7a5-f167-45de-b258-6b885fdaf242.jpg?ex=6aea069d&is=6ae8b51d&hm=85225251c988f18b6d92616a2766aa6f6c0ca9e72400263408b9058f9537bc91&animated=true"
+                    )
                 ),
-
-                accessory=discord.ui.Thumbnail(
-                media="https://cdn.discordapp.com/attachments/1436787199206096959/1566121294100045864/8c92b7a5-f167-45de-b258-6b885fdaf242.jpg?ex=6aea069d&is=6ae8b51d&hm=85225251c988f18b6d92616a2766aa6f6c0ca9e72400263408b9058f9537bc91&animated=true"
-            )
                 discord.ui.Separator(),
                 discord.ui.ActionRow(
                     VerifyButton()
