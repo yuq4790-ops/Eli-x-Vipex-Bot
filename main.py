@@ -276,7 +276,7 @@ class VerifyButton(discord.ui.Button):
             increase_verify_count()
 
         await interaction.response.send_message(
-            "Du bist jetzt erfolgreich verifiziert. Willkommen!",
+            "Du bist jetzt erfolgreich verifiziert.",
             ephemeral=True
         )
 
