@@ -17,7 +17,7 @@ LIVE_CHANNEL_ID = 1564335456718688427
 GUILD_ID = 1535780243703472220
 
 TIKTOK_USERS = [
-    "calli_eh",
+    "yuqiide",
     "vipexak"
 ]
 
@@ -191,11 +191,7 @@ async def on_member_join(member):
                 style=discord.ButtonStyle.link,
                 url="https://www.tiktok.com/@vipexak"
             ),
-            discord.ui.Button(
-                label="Calluci TikTok",
-                style=discord.ButtonStyle.link,
-                url="https://www.tiktok.com/@calli_eh"
-            ),
+            
             discord.ui.Button(
                 label="Zum Regelwerk",
                 style=discord.ButtonStyle.link,
