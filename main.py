@@ -63,9 +63,8 @@ def get_verify_count():
 
 def increase_verify_count():
     verify_db.execute(
-        "UPDATE stats SET verified_count = verified_count + 1 WHERE id = 1"
-    )
-    verify_db.commit()
+    "INSERT OR IGNORE INTO stats (id, verified_count) VALUES (1, 55)"
+)
 
 
 def is_allowed():
