@@ -43,14 +43,20 @@ live_sent = {}
 live_tasks_started = False
 
 verify_db = sqlite3.connect("verify.db")
+
 verify_db.execute(
     "CREATE TABLE IF NOT EXISTS stats (id INTEGER PRIMARY KEY, verified_count INTEGER)"
 )
-verify_db.execute(
-    "INSERT OR IGNORE INTO stats (id, verified_count) VALUES (1, 0)"
-)
-verify_db.commit()
 
+verify_db.execute(
+    "INSERT OR IGNORE INTO stats (id, verified_count) VALUES (1, 55)"
+)
+
+verify_db.execute(
+    "UPDATE stats SET verified_count = 55 WHERE id = 1"
+)
+
+verify_db.commit()
 verify_lock = asyncio.Lock()
 
 
@@ -58,13 +64,14 @@ def get_verify_count():
     result = verify_db.execute(
         "SELECT verified_count FROM stats WHERE id = 1"
     ).fetchone()
-    return result[50]
+    return result[0]
 
 
 def increase_verify_count():
     verify_db.execute(
-    "INSERT OR IGNORE INTO stats (id, verified_count) VALUES (1, 55)"
-)
+        "UPDATE stats SET verified_count = verified_count + 1 WHERE id = 1"
+    )
+    verify_db.commit()
 
 
 def is_allowed():
@@ -294,7 +301,7 @@ class VerifyView(discord.ui.LayoutView):
                         "# Server Verifizierung\n"
                         "> Willkommen auf unserem Discord Server\n\n"
                         "> Um Zugriff auf alle Kanäle zu erhalten "
-                        " musst du dich erst verifizieren.\n\n"
+                        "> musst du dich erst verifizieren.\n\n"
                         "**Verifizierung**\n"
                         "> Klicke auf den Button um deine Verifizierung abzuschließen.\n\n"
                         f"**Verifizierungen:** {get_verify_count()}"
@@ -491,4 +498,3 @@ if __name__ == "__main__":
         raise RuntimeError("Die Umgebungsvariable TOKEN fehlt.")
 
     bot.run(TOKEN)
-
