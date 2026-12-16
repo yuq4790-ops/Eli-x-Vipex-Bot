@@ -58,7 +58,7 @@ def get_verify_count():
     result = verify_db.execute(
         "SELECT verified_count FROM stats WHERE id = 1"
     ).fetchone()
-    return result[0]
+    return result[50]
 
 
 def increase_verify_count():
