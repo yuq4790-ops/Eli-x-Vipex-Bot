@@ -294,7 +294,7 @@ class VerifyView(discord.ui.LayoutView):
                         "# Server Verifizierung\n"
                         "> Willkommen auf unserem Discord Server\n\n"
                         "> Um Zugriff auf alle Kanäle zu erhalten "
-                        "> musst du dich erst verifizieren.\n\n"
+                        " musst du dich erst verifizieren.\n\n"
                         "**Verifizierung**\n"
                         "> Klicke auf den Button um deine Verifizierung abzuschließen.\n\n"
                         f"**Verifizierungen:** {get_verify_count()}"
